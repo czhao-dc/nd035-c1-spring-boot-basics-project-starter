@@ -40,7 +40,7 @@ public class SignupController {
 
         if (signupError == null) {
             model.addAttribute("signupSuccess", true);
-            return "redirect:/login";
+            // return "redirect:/login";
         } else {
             model.addAttribute("signupError", signupError);
         }
