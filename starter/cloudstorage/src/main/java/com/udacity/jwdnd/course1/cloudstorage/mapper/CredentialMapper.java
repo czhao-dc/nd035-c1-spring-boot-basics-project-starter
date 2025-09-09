@@ -11,13 +11,13 @@ public interface CredentialMapper {
     ArrayList<Credential> getCredsByUserId(int userId);
 
     // INSERT/ADD new url, username, password into Credential DB by credId:
-    @Insert("INSERT INTO CREDENTIALS (url, username, password, userId) " +
-            "VALUES (#{url}, #{username}, #{password}, #{userId})")
+    @Insert("INSERT INTO CREDENTIALS (url, username, key, password, userId) " +
+            "VALUES (#{url}, #{username}, #{key}, #{password}, #{userId})")
     @Options(useGeneratedKeys = true, keyProperty = "credentialId")
     int insert(Credential credential);
 
     // UPDATE/EDIT a new credential by credentialId:
-    @Update("UPDATE CREDENTIALS SET url=#{url}, username=#{username}, password=#{password} " +
+    @Update("UPDATE CREDENTIALS SET url=#{url}, username=#{username}, key=#{key}, password=#{password} " +
             "WHERE (credentialid=#{credentialId})")
     int updateCredential(Credential credential);
 

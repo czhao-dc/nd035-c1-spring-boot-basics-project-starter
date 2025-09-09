@@ -126,7 +126,7 @@
                         <button style="margin: 0.25em;" type="button" class="btn btn-info float-right" onclick="showCredentialModal()">
                             + Add a New Credential
                         </button>
-
+o
                         <div class="table-responsive">
                             <table class="table table-striped" id="credentialTable">
                                 <thead>
@@ -142,8 +142,9 @@
                                     <td>
                                         <button type="button" class="btn btn-success"
                                                 th:credentialid="${uploadedCredentialsItems.credentialId}" th:url="${uploadedCredentialsItems.url}"
-                                                th:username="${uploadedCredentialsItems.username}" th:password="${uploadedCredentialsItems.password}"
-                                                th:onclick="showCredentialModal([[${uploadedCredentialsItems.credentialId}]],[[${uploadedCredentialsItems.url}]], [[${uploadedCredentialsItems.username}]],[[${uploadedCredentialsItems.password}]])">Edit</button>
+                                                th:username="${uploadedCredentialsItems.username}"
+                                                th:password="${uploadedCredentialsItems.decryptedPassword}"
+                                                th:onclick="showCredentialModal([[${uploadedCredentialsItems.credentialId}]],[[${uploadedCredentialsItems.url}]], [[${uploadedCredentialsItems.username}]],[[${uploadedCredentialsItems.decryptedPassword}]])">Edit</button>
                                         <a class="btn btn-danger" th:href="@{/credentials/delete/{credentialId}(credentialId=${uploadedCredentialsItems.credentialId})}">Delete</a>
                                     </td>
                                     <th scope="row" th:text="${uploadedCredentialsItems.url}">Example Credential URL</th>
