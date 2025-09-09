@@ -60,15 +60,27 @@ public class HomeController {
 
     //@RequestMapping("/home")
     @PostMapping("/home")
-    public String uploadFile(@RequestParam("fileUpload") MultipartFile fileUpload,Authentication authentication) throws IOException, IllegalStateException {
+    public String uploadFile(@RequestParam("fileUpload") MultipartFile fileUpload, Authentication authentication, Model model) throws IOException, IllegalStateException {
 
 
         //InputStream fis = fileUpload.getInputStream();
         Integer currUserID = userService.getUser(authentication.getName()).getUserId();
-        //String fileOriginalName = fis.readAllBytes().
-        fileService.uploadFile(fileUpload, currUserID);
 
-        return "redirect:/home";
+        if (fileUpload.isEmpty()) {
+            model.addAttribute("success", false);
+            model.addAttribute("errorMsg", "Cannot upload an empty file.");
+            return "result";
+        }
+
+        if (fileService.isFileNameAvailable(fileUpload.getOriginalFilename(), currUserID)) {
+            fileService.uploadFile(fileUpload, currUserID);
+            model.addAttribute("success", true);
+        } else {
+            model.addAttribute("success", false);
+            model.addAttribute("errorMsg", "A file with that name already exists.");
+        }
+
+        return "result";
     }
 
     //@RequestMapping("/home")
@@ -76,6 +88,10 @@ public class HomeController {
     public String displayFile(@ModelAttribute User user, Model model,Authentication authentication,@ModelAttribute("newNote") NoteForm newNote, @ModelAttribute("newCredential") Credential newCredential) {
 
         User curr = userService.getUser(authentication.getName());
+        if (curr == null) {
+            // Redirect to login if user is not found, could be due to session issue or deleted user
+            return "redirect:/login?error";
+        }
 
 
         model.addAttribute("uploadedFiles",fileService.getFilesByUserId(curr.getUserId()));

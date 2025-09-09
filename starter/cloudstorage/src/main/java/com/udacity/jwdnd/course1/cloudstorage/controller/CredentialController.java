@@ -1,18 +1,13 @@
-package com.udacity.jwdnd.course1.cloudstorage.controllers;
+package com.udacity.jwdnd.course1.cloudstorage.controller;
 
-import com.udacity.jwdnd.course1.cloudstorage.model.Note;
-import com.udacity.jwdnd.course1.cloudstorage.model.NoteForm;
 import com.udacity.jwdnd.course1.cloudstorage.model.User;
 import com.udacity.jwdnd.course1.cloudstorage.model.Credential;
-import com.udacity.jwdnd.course1.cloudstorage.service.NoteService;
 import com.udacity.jwdnd.course1.cloudstorage.service.UserService;
 import com.udacity.jwdnd.course1.cloudstorage.service.CredentialService;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.ArrayList;
 
 @Controller
 @RequestMapping("/credentials")
@@ -27,26 +22,28 @@ public class CredentialController {
 
     @PostMapping("/addcredential")
 
-    public String addNote(Authentication authentication, @ModelAttribute("newCredential") Credential credential, Model model)
+    public String addOrUpdateCredential(Authentication authentication, @ModelAttribute("newCredential") Credential credential, Model model)
     {
         String username = authentication.getName();
         User user = userService.getUser(username);
-        //Credential credential = new Credential();
-        System.out.println("Cred URL: " + credential.getUrl());
-
-
-        credentialService.uploadCredential(credential,user.getUserId());
-        model.addAttribute("addNoteSuccess", true);
-        return "redirect:/home";
+        
+        if (credentialService.uploadCredential(credential, user.getUserId()) > 0) {
+            model.addAttribute("success", true);
+        } else {
+            model.addAttribute("success", false);
+            model.addAttribute("errorMsg", "There was an error saving the credential. Please try again.");
+        }
+        return "result";
     }
     @GetMapping("/delete/{credentialId}")
-    public String deleteCredential(@PathVariable("credentialId") int credentialId) {
+    public String deleteCredential(@PathVariable("credentialId") int credentialId, Model model) {
         //Source https://github.com/ploratran/SuperDuperDrive
-        //String errorMessage = null;
-
-        int deletedCredentialId = credentialService.deleteCredential(credentialId);
-        return "redirect:/home";
-
-
+        if (credentialService.deleteCredential(credentialId) > 0) {
+            model.addAttribute("success", true);
+        } else {
+            model.addAttribute("success", false);
+            model.addAttribute("errorMsg", "Error deleting the credential. Please try again.");
+        }
+        return "result";
     }
 }

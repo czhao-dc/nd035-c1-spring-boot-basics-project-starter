@@ -58,4 +58,8 @@ public class FileService {
         return fileMapper.deleteFileByFileId(fileId);
     }
 
+    public boolean isFileNameAvailable(String filename, Integer userId) {
+        return fileMapper.getFileByFilename(filename, userId) == null;
+    }
+
 }

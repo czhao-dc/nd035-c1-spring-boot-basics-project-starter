@@ -25,4 +25,7 @@ public interface FileMapper {
 
     @Delete("DELETE FROM FILES WHERE fileId = #{fileId}")
     boolean deleteFileByFileId(Integer fileId);
+
+    @Select("SELECT * FROM FILES WHERE filename = #{filename} AND userid = #{userId}")
+    File getFileByFilename(String filename, Integer userId);
 }

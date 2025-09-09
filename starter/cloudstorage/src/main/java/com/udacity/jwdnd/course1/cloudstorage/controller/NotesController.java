@@ -1,4 +1,4 @@
-package com.udacity.jwdnd.course1.cloudstorage.controllers;
+package com.udacity.jwdnd.course1.cloudstorage.controller;
 
 import com.udacity.jwdnd.course1.cloudstorage.model.Note;
 import com.udacity.jwdnd.course1.cloudstorage.model.NoteForm;
@@ -41,8 +41,8 @@ public class NotesController {
         note.setUserId(user.getUserId());
         System.out.println("Controller Layer: " + note.getTitle() + " --- " + note.getDescription() + " --- " + note.getUserId());
         noteService.uploadNote(note);
-        model.addAttribute("addNoteSuccess", true);
-        return "redirect:/home";
+        model.addAttribute("success", true);
+        return "result";
     }
 
     //Source knowledge
@@ -72,13 +72,14 @@ public class NotesController {
     // }
 
     @GetMapping("/delete/{noteId}")
-    public String deleteNote(@PathVariable("noteId") int noteId) {
+    public String deleteNote(@PathVariable("noteId") int noteId, Model model) {
         //Source https://github.com/ploratran/SuperDuperDrive
-        //String errorMessage = null;
-
-        int deletedNoteId = noteService.deleteNote(noteId);
-        return "redirect:/home";
-
-
+        if (noteService.deleteNote(noteId) > 0) {
+            model.addAttribute("success", true);
+        } else {
+            model.addAttribute("success", false);
+            model.addAttribute("errorMsg", "Error deleting the note. Please try again.");
+        }
+        return "result";
     }
 }
