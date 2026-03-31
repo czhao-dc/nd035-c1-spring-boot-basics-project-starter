@@ -1,0 +1,12 @@
+{
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.configuration.runtimes": [
+  {
+    "name": "JavaSE-17",
+    "path": "C:/Program Files/Java/jdk-17", // Replace with the actual path to your JDK 17 installation
+    "default": true
+  }
+  // You can keep other Java versions here if needed
+],
+"java.compile.nullAnalysis.mode": "automatic"
+}
